@@ -1,0 +1,60 @@
+.announcement{
+  display:block;
+  height:36px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(90deg,#181915,#25251f 50%,#181915);
+  color:#fff;
+  text-align:left;
+  font-size:10px;
+  letter-spacing:1.55px;
+  text-transform:uppercase;
+}
+.announcement-viewport{width:100%;height:100%;overflow:hidden}
+.announcement-track{display:flex;align-items:center;width:max-content;height:100%;animation:rich-look-marquee 32s linear infinite;will-change:transform}
+.announcement-group{display:flex;flex:0 0 auto;align-items:center;height:100%}
+.announcement .announcement-item{display:inline-flex;flex:0 0 auto;align-items:center;margin:0;padding:0;color:#fff;white-space:nowrap}
+.announcement .announcement-separator{margin:0 24px;color:#d6bd8b}
+.announcement:hover .announcement-track,.announcement:focus-within .announcement-track{animation-play-state:paused}
+.announcement:focus-visible{outline:2px solid #d6bd8b;outline-offset:-2px}
+.announcement .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@keyframes rich-look-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.admin-announcement-form .field textarea{min-height:74px;resize:vertical;line-height:1.6}
+.admin-announcement-form .field small{color:var(--muted);font-size:11px;line-height:1.5}
+.admin-inline-button{width:max-content;padding:0;border:0;border-bottom:1px solid var(--gold);background:transparent;color:var(--ink);font-size:11px}
+.admin-announcement-form-actions{flex-wrap:wrap;margin-top:8px}
+.admin-announcement-preview-wrap{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.admin-announcement-preview-caption{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:11px}
+.admin-announcement-preview-caption span{color:var(--muted)}
+.admin-announcement-preview{display:flex;align-items:center;justify-content:center;padding:0 18px}
+.admin-announcement-preview>span{display:block;max-width:100%;overflow:hidden;margin:0;color:#fff;text-align:center;text-overflow:ellipsis;white-space:nowrap}
+.admin-announcement-count{display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--cream);font-size:11px}
+.admin-announcement-list{display:grid}
+.admin-announcement-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--line)}
+.admin-announcement-item:last-child{border-bottom:0}
+.admin-announcement-item-copy{min-width:0}
+.admin-announcement-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:7px;color:var(--muted);font-size:10px}
+.admin-announcement-state{padding:4px 7px;background:var(--cream);color:var(--ink);font-size:9px;letter-spacing:.5px;text-transform:uppercase}
+.admin-announcement-state.active{background:#edf4e9;color:#3f642e}
+.admin-announcement-state.scheduled{background:#f8f2e7;color:#876b32}
+.admin-announcement-state.expired,.admin-announcement-state.disabled{background:#f2efed;color:#777}
+.admin-announcement-item-copy p{margin:0 0 6px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.admin-announcement-item-copy>small{color:var(--muted);font-size:10px;line-height:1.5}
+.admin-announcement-item-actions{flex:0 0 auto;flex-wrap:wrap}
+.admin-announcement-empty{margin:0;color:var(--muted);font-size:12px}
+
+@media(max-width:680px){
+  .announcement{height:34px;font-size:9px;letter-spacing:1px}
+  .announcement .announcement-separator{margin:0 17px}
+  .admin-announcement-preview-caption{align-items:flex-start;flex-direction:column;gap:5px}
+  .admin-announcement-item{align-items:stretch;flex-direction:column;gap:12px}
+  .admin-announcement-item-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .admin-announcement-item-actions .button{min-height:42px;padding:9px 7px;font-size:9px}
+  .admin-announcement-form-actions .button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .announcement-viewport{overflow-x:auto}
+  .announcement-track{width:max-content;animation:none;will-change:auto}
+  .announcement-group:nth-child(2){display:none}
+}
