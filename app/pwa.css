@@ -1,0 +1,15 @@
+.pwa-install-button{position:fixed;right:18px;bottom:20px;z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border:1px solid #d6bd8b;border-radius:999px;background:#20211d;color:#fff;box-shadow:0 6px 22px #0003;font-size:12px;font-weight:600;letter-spacing:.3px}
+.pwa-install-button:hover{background:#393a32}
+.install-page{padding-top:56px}
+.install-intro{max-width:620px;margin:0 auto 34px;text-align:center}
+.install-intro img{width:88px;height:88px;margin:0 auto 22px;border-radius:20px}
+.install-intro .page-title{margin:12px 0}
+.install-intro>p{max-width:530px;margin:14px auto;color:var(--muted);line-height:1.8}
+.install-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:auto}
+.install-card{padding:26px;border:1px solid var(--line);background:#fff}
+.install-card-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:12px;background:var(--cream);color:var(--gold)}
+.install-card h2{margin:0 0 15px;font:500 24px 'Playfair Display',serif}
+.install-card ol{margin:0;padding-left:22px;color:#57564f;line-height:1.8}
+.install-card li{padding-left:4px;margin:7px 0}
+.install-note{margin:14px 0 0;color:var(--muted);font-size:12px;line-height:1.7}
+@media(max-width:680px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.mobile-bottom{height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}.pwa-install-button{right:12px;bottom:calc(72px + env(safe-area-inset-bottom));padding:11px 14px}.install-page{padding-top:36px}.install-platforms{grid-template-columns:1fr}.install-card{padding:22px}.install-intro{margin-bottom:25px}}

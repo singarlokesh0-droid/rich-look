@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./rails.css";
 import "./home.css";
@@ -7,7 +7,9 @@ import "./admin-products.css";
 import "./announcement.css";
 import "./shopping.css";
 import "./auth-account.css";
+import "./pwa.css";
 import { StoreFeedback, StoreProvider } from "@/components/store-provider";
+import { PwaClient } from "@/components/pwa-client";
 
 export const metadata: Metadata = {
   title: "RICH LOOK MEN'S COLLECTION — Upgrade Your Style. Define Your Look.",
@@ -26,6 +28,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "RICH LOOK MEN'S COLLECTION",
+    statusBarStyle: "default",
   },
   openGraph: {
     title: "RICH LOOK MEN'S COLLECTION — Upgrade Your Style. Define Your Look.",
@@ -36,6 +39,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "RICH LOOK MEN'S COLLECTION", description: "Upgrade Your Style. Define Your Look." }
 };
 
+export const viewport: Viewport = {
+  themeColor: "#181915",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><StoreProvider><StoreFeedback />{children}</StoreProvider></body></html>;
+  return <html lang="en"><body><StoreProvider><PwaClient /><StoreFeedback />{children}</StoreProvider></body></html>;
 }

@@ -27,6 +27,15 @@ Open `http://localhost:3000`. Use `/admin` to manage products, inventory, custom
 
 Run `npm run typecheck`, `npm run lint` and `npm run build` before deployment.
 
+## Install the shopping app
+
+The storefront is an installable Progressive Web App and continues to use the existing Next.js, Supabase Auth and database. Deploy over HTTPS (Vercel's default) to enable installation.
+
+- **Android:** Open the site in Chrome, tap the browser menu, then choose **Install app** or **Add to Home screen** and confirm.
+- **iPhone/iPad:** Open the site in Safari, tap **Share**, choose **Add to Home Screen**, then tap **Add**. iOS installation must be started from Safari.
+
+The app manifest supplies the store name, app icons and launch-screen colors. Its service worker only caches the static install shell (icons, manifest and offline page) plus fingerprinted Next.js static assets. Page navigations, account data, checkout, admin pages, API requests and Supabase requests are never cached. When offline, navigations receive a generic offline screen without account or order data.
+
 ## Store capabilities and configuration
 
 - The SQL schema seeds a small starter catalog so the storefront and COD checkout can be exercised immediately. Admin-created inventory is persisted in Supabase and appears in live shop listings and product rails.

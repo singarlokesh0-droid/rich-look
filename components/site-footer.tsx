@@ -39,7 +39,7 @@ export function SiteFooter() {
           {(settings.contact_email || settings.contact_phone || settings.contact_address) && <div className="footer-contact">{settings.contact_email && <a href={`mailto:${settings.contact_email}`}>{settings.contact_email}</a>}{settings.contact_phone && <a href={`tel:${settings.contact_phone.replace(/[^\d+]/g, "")}`}>{settings.contact_phone}</a>}{settings.contact_address && <span>{settings.contact_address}</span>}</div>}
         </div>
         <div><h4>Explore</h4><Link href="/shop">Shop all</Link><Link href="/shop/new-arrivals">New arrivals</Link><Link href="/shop/accessories">Accessories</Link></div>
-        <div><h4>Help</h4><Link href="/contact">Contact us</Link><Link href="/returns">Returns & refunds</Link><Link href="/account">My account</Link></div>
+        <div><h4>Help</h4><Link href="/contact">Contact us</Link><Link href="/returns">Returns & refunds</Link><Link href="/account">My account</Link><Link href="/install">Install our app</Link></div>
         <div><h4>About</h4><Link href="/about">Our story</Link><Link href="/privacy">Privacy policy</Link><Link href="/terms">Terms & conditions</Link></div>
       </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} RICH LOOK MEN&apos;S COLLECTION. All rights reserved.</span><span>Made for your everyday, everywhere.</span></div>

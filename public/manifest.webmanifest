@@ -1,11 +1,16 @@
 {
   "name": "RICH LOOK MEN'S COLLECTION",
-  "short_name": "RICH LOOK MEN'S COLLECTION",
+  "short_name": "RICH LOOK",
   "description": "Modern menswear and accessories at RICH LOOK MEN'S COLLECTION.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#181915",
   "theme_color": "#181915",
+  "categories": ["shopping", "lifestyle"],
   "icons": [
     {
       "src": "/icon-192.png",
