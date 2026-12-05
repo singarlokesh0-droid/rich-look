@@ -3,6 +3,8 @@
 .rail-arrows button:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:680px){.rail-arrows{display:none}}
 @media(max-width:680px){.header-search.search-open input{display:block;width:120px}.header-search.search-open{position:absolute;right:0;top:calc(100% + 6px);background:white;border:1px solid var(--line);box-shadow:0 6px 18px #0001}.header-search.search-open input:focus{outline:0}.header-actions{position:relative}}
+.mobile-account-link{display:none}
+@media(max-width:680px){.mobile-bottom a{flex:1;min-width:0;white-space:nowrap}.nav-links.open .mobile-account-link{display:block}}
 .announcement{overflow:hidden;white-space:nowrap}
 .announcement-message{display:inline-block;animation:announcement-scroll 22s linear infinite}
 .announcement .announcement-message{color:white}

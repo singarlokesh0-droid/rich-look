@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react";
 import { products, shopCategories } from "@/lib/products";
 import { useStore } from "@/components/store-provider";
@@ -11,6 +12,7 @@ import { defaultStoreSettings, type StoreSettings } from "@/lib/store-settings";
 import type { AnnouncementRecord } from "@/lib/announcements";
 
 export function SiteHeader() {
+  const router = useRouter();
   const { count, wishlist } = useStore();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -22,6 +24,23 @@ export function SiteHeader() {
   const officialStoreName = "RICH LOOK MEN'S COLLECTION";
   const headerStoreName = storeSettings.store_name === "RICH LOOK" ? officialStoreName : storeSettings.store_name || officialStoreName;
   const accessoryCategories = shopCategories.filter(category => category.group === "Accessories");
+  const navigateToAccount = async (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    const supabase = getSupabase();
+    if (!supabase) {
+      router.push("/account");
+      return;
+    }
+
+    try {
+      const { data: { user }, error } = await supabase.auth.getUser();
+      if (error) throw error;
+      router.push(user ? "/account" : "/login?next=%2Faccount");
+    } catch (error) {
+      console.error("Could not verify account sign-in status.", error);
+      router.push("/account");
+    }
+  };
   const matches = useMemo(() => query.trim()
     ? inventory.filter(product => `${product.name} ${product.category} ${product.brand}`.toLowerCase().includes(query.toLowerCase())).slice(0, 4)
     : [], [inventory, query]);
@@ -86,6 +105,7 @@ export function SiteHeader() {
               {accessoryCategories.map(category => <Link href={`/shop/${category.slug}`} key={category.slug}>{category.name}</Link>)}
             </div>
           </details>
+          <Link className="mobile-account-link" href="/account" onClick={navigateToAccount}>Account</Link>
         </nav>
         <Link className="brand" href="/" aria-label={`${headerStoreName} home`}>{storeSettings.store_logo_url ? <Image className="brand-logo-image" src={storeSettings.store_logo_url} alt={headerStoreName} width={170} height={48} unoptimized /> : <span>{headerStoreName}</span>}<small>MODERN WARDROBE</small></Link>
         <div className="header-actions">
@@ -100,7 +120,11 @@ export function SiteHeader() {
       </div>
     </header>
     <nav className="mobile-bottom">
-      <Link href="/"><span>⌂</span>Home</Link><Link href="/shop"><span>◫</span>Shop</Link><Link href="/wishlist"><Heart size={16} />Saved</Link><Link href="/cart"><ShoppingBag size={16} />Bag {count > 0 && `(${count})`}</Link>
+      <Link href="/"><span>⌂</span>Home</Link>
+      <Link href="/shop"><span>◫</span>Shop</Link>
+      <Link href="/wishlist"><Heart size={16} />Saved</Link>
+      <Link href="/cart"><ShoppingBag size={16} />Bag {count > 0 && `(${count})`}</Link>
+      <Link href="/account" onClick={navigateToAccount}><UserRound size={16} />Account</Link>
     </nav>
   </>;
 }
