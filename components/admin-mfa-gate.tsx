@@ -4,6 +4,14 @@ import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+function getErrorMessage(reason: unknown, fallback: string) {
+  if (reason instanceof Error) return reason.message;
+  if (typeof reason === "object" && reason !== null && "message" in reason && typeof reason.message === "string") {
+    return reason.message;
+  }
+  return fallback;
+}
+
 export function AdminMfaGate({ client, onVerified }: { client: SupabaseClient; onVerified: () => Promise<void> }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -26,8 +34,8 @@ export function AdminMfaGate({ client, onVerified }: { client: SupabaseClient; o
           setFactorId(verified?.id ?? "");
           setPendingFactorId(pending?.id ?? "");
         }
-      } catch {
-        if (active) setError("Could not load administrator authentication factors. Check the Supabase MFA configuration.");
+      } catch (reason) {
+        if (active) setError(getErrorMessage(reason, "Could not load administrator authentication factors. Check the Supabase MFA configuration."));
       } finally {
         if (active) setLoading(false);
       }
@@ -53,8 +61,8 @@ export function AdminMfaGate({ client, onVerified }: { client: SupabaseClient; o
       setPendingFactorId("");
       setQrCode(data.totp.qr_code);
       setSecret(data.totp.secret);
-    } catch {
-      setError("Authenticator setup failed. Confirm that TOTP MFA is enabled in Supabase Auth and try again.");
+    } catch (reason) {
+      setError(getErrorMessage(reason, "Authenticator setup failed. Confirm that TOTP MFA is enabled in Supabase Auth and try again."));
     } finally {
       setBusy(false);
     }
@@ -83,8 +91,8 @@ export function AdminMfaGate({ client, onVerified }: { client: SupabaseClient; o
       setSecret("");
       setQrCode("");
       await onVerified();
-    } catch {
-      setError("That code could not be verified. Check the code and try again.");
+    } catch (reason) {
+      setError(getErrorMessage(reason, "That code could not be verified. Check the code and try again."));
     } finally {
       setBusy(false);
     }

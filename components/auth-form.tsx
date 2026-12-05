@@ -86,7 +86,10 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         setNote("Check your email to confirm your new account before signing in.");
       } else {
         const next = new URLSearchParams(window.location.search).get("next");
-        router.replace(next === "/checkout" ? "/checkout" : "/account");
+        const destination = mode === "login" && (next === "/checkout" || next === "/admin")
+          ? next
+          : "/account";
+        router.replace(destination);
       }
     } catch {
       setError(mode === "login"

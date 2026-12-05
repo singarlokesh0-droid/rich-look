@@ -33,6 +33,14 @@ function splitList(value: string) {
   return value.split(",").map(item => item.trim()).filter(Boolean);
 }
 
+function getErrorMessage(reason: unknown, fallback: string) {
+  if (reason instanceof Error) return reason.message;
+  if (typeof reason === "object" && reason !== null && "message" in reason && typeof reason.message === "string") {
+    return reason.message;
+  }
+  return fallback;
+}
+
 function toDateTimeLocal(value: string | null) {
   if (!value) return "";
   const date = new Date(value);
@@ -113,8 +121,24 @@ export function AdminDashboard() {
       supabase.rpc("get_admin_sales_analytics", { p_period: "weekly" }),
       supabase.rpc("get_admin_sales_analytics", { p_period: "monthly" })
     ]);
-    const failed = [productResult.error, orderResult.error, announcementResult.error, categoryResult.error, couponsResult.error, analyticsResult.error, bestSellersResult.error, messagesResult.error, customersResult.error, settingsResult.error, inventoryResult.error, dailyResult.error, weeklyResult.error, monthlyResult.error].find(Boolean);
-    if (failed) throw failed;
+    const failures = [
+      { resource: "products", error: productResult.error },
+      { resource: "orders", error: orderResult.error },
+      { resource: "announcements", error: announcementResult.error },
+      { resource: "categories", error: categoryResult.error },
+      { resource: "coupons", error: couponsResult.error },
+      { resource: "admin analytics", error: analyticsResult.error },
+      { resource: "best sellers", error: bestSellersResult.error },
+      { resource: "contact messages", error: messagesResult.error },
+      { resource: "customers", error: customersResult.error },
+      { resource: "store settings", error: settingsResult.error },
+      { resource: "inventory history", error: inventoryResult.error },
+      { resource: "daily sales analytics", error: dailyResult.error },
+      { resource: "weekly sales analytics", error: weeklyResult.error },
+      { resource: "monthly sales analytics", error: monthlyResult.error }
+    ];
+    const failed = failures.find(item => item.error);
+    if (failed?.error) throw new Error(`Could not load ${failed.resource}: ${failed.error.message}`);
     const analyticsRow = analyticsResult.data?.[0];
     if (!analyticsRow) throw new Error("The admin analytics query returned no data.");
     setProducts((productResult.data ?? []).map(row => mapDatabaseProduct(row as Parameters<typeof mapDatabaseProduct>[0])));
@@ -149,7 +173,7 @@ export function AdminDashboard() {
       setAuthorized(true);
       setRequiresMfa(false);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Could not verify administrator access.");
+      setError(getErrorMessage(reason, "Could not verify administrator access."));
       setRequiresMfa(false);
     } finally {
       setLoading(false);
@@ -218,9 +242,10 @@ export function AdminDashboard() {
     async function check() {
       if (!supabase) { setError("Configure Supabase in .env.local, then apply database/schema.sql before using the dashboard."); setLoading(false); return; }
       try {
-        const { data: { user }, error: authError } = await supabase.auth.getUser();
-        if (authError) throw authError;
-        if (!user) { setError("Sign in with an administrator account to continue."); setLoading(false); return; }
+        const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!session) { setError("Sign in with an administrator account to continue."); setLoading(false); return; }
+        const user = session.user;
         const { data: profile, error: profileError } = await supabase.from("profiles").select("role").eq("id", user.id).single();
         if (profileError) throw profileError;
         if (profile?.role !== "admin") { setError("This account does not have administrator access."); setLoading(false); return; }
@@ -233,7 +258,7 @@ export function AdminDashboard() {
         await refresh();
         if (active) { setAuthorized(true); setLoading(false); }
       } catch (reason) {
-        if (active) { setError(reason instanceof Error ? reason.message : "Could not verify administrator access."); setLoading(false); }
+        if (active) { setError(getErrorMessage(reason, "Could not verify administrator access.")); setLoading(false); }
       }
     }
     void check();
@@ -788,7 +813,7 @@ export function AdminDashboard() {
 
   if (loading) return <main className="page-shell wrap"><p>Checking administrator access…</p></main>;
   if (requiresMfa && supabase) return <AdminMfaGate client={supabase} onVerified={completeMfa} />;
-  if (!authorized) return <main className="page-shell wrap"><div className="form-card"><div className="eyebrow">Store owner</div><h1>Admin dashboard</h1>{error && <div className="notice error">{error}</div>}<p><Link className="button" href="/login">Sign in</Link></p><Link href="/">Return to store</Link></div></main>;
+  if (!authorized) return <main className="page-shell wrap"><div className="form-card"><div className="eyebrow">Store owner</div><h1>Admin dashboard</h1>{error && <div className="notice error">{error}</div>}<p><Link className="button" href="/login?next=%2Fadmin">Sign in</Link></p><Link href="/">Return to store</Link></div></main>;
 
   const sections = ["Overview", "Products", "Inventory", "Customers", "Analytics", "Categories", "Announcements", "Coupons", "Orders", "Messages", "Settings"];
   const lowStock = products.filter(product => product.active && product.stock > 0 && product.stock < 8);
