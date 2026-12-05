@@ -54,7 +54,7 @@ export function AdminMfaGate({ client, onVerified }: { client: SupabaseClient; o
       }
       const { data, error: enrollError } = await client.auth.mfa.enroll({
         factorType: "totp",
-        friendlyName: "RICH LOOK Admin"
+        friendlyName: "RICH LOOK MEN'S COLLECTION Admin"
       });
       if (enrollError) throw enrollError;
       setFactorId(data.id);

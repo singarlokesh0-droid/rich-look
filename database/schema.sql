@@ -65,7 +65,7 @@ create table if not exists public.products (
   name text not null,
   description text not null default '',
   category text not null,
-  brand text not null default 'RICH LOOK',
+  brand text not null default 'RICH LOOK MEN''S COLLECTION',
   price numeric(12,2) not null check (price > 0),
   original_price numeric(12,2) not null check (original_price >= price),
   images text[] not null default '{}',
@@ -134,7 +134,7 @@ create table if not exists public.order_items (
 
 create table if not exists public.store_settings (
   id boolean primary key default true check (id),
-  store_name text not null default 'RICH LOOK' check (length(trim(store_name)) between 1 and 100),
+  store_name text not null default 'RICH LOOK MEN''S COLLECTION' check (length(trim(store_name)) between 1 and 100),
   contact_email text not null default '' check (length(contact_email) <= 254),
   contact_phone text not null default '' check (length(contact_phone) <= 40),
   contact_address text not null default '' check (length(contact_address) <= 500),

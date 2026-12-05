@@ -20,7 +20,7 @@ export default function HomePage() {
             </div>
           </div>
           <a className="hero-scroll" href="#home-edit"><ArrowDown size={13} /> Explore the edit</a>
-          <div className="hero-edition">RICH LOOK <span>·</span> EST. FOR EVERY DAY</div>
+          <div className="hero-edition">RICH LOOK MEN&apos;S COLLECTION <span>·</span> EST. FOR EVERY DAY</div>
         </div>
       </section>
 
@@ -52,7 +52,7 @@ export default function HomePage() {
         />
         <ProductRail
           eyebrow="Chosen for you"
-          title="The RICH LOOK favourites"
+          title="The RICH LOOK MEN'S COLLECTION favourites"
           href="/shop"
           filterKey="featured"
           items={products.filter(product => product.is_featured)}

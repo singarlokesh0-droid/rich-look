@@ -6,7 +6,7 @@ export const announcementTypeOptions = [
   { value: "flat_20_off", label: "Flat 20% OFF", suggestion: "Enjoy 20% off selected styles for a limited time." },
   { value: "festival_offers", label: "Special festival offers", suggestion: "Celebrate the season with exclusive offers." },
   { value: "limited_time_sale", label: "Limited-time sale", suggestion: "Limited-time offers. Shop before they are gone." },
-  { value: "store_update", label: "Store update", suggestion: "Discover what is new at RICH LOOK." }
+  { value: "store_update", label: "Store update", suggestion: "Discover what is new at RICH LOOK MEN'S COLLECTION." }
 ] as const;
 
 export type AnnouncementType = typeof announcementTypeOptions[number]["value"];

@@ -101,7 +101,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   }
 
   return <form className="customer-auth-form" method="post" onSubmit={submit} noValidate>
-    <div className="eyebrow">RICH LOOK account</div>
+    <div className="eyebrow">RICH LOOK MEN&apos;S COLLECTION account</div>
     <h1>{mode === "login" ? "Welcome back." : "Create your account."}</h1>
     <p className="auth-intro">{mode === "login" ? "Sign in to pick up where you left off." : "A considered wardrobe, with everything in one place."}</p>
     {error && <div className="notice error" role="alert">{error}</div>}

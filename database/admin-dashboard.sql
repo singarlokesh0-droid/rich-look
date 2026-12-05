@@ -8,7 +8,7 @@ create index if not exists orders_created_at_idx on public.orders (created_at de
 
 create table if not exists public.store_settings (
   id boolean primary key default true check (id),
-  store_name text not null default 'RICH LOOK' check (length(trim(store_name)) between 1 and 100),
+  store_name text not null default 'RICH LOOK MEN''S COLLECTION' check (length(trim(store_name)) between 1 and 100),
   contact_email text not null default '' check (length(contact_email) <= 254),
   contact_phone text not null default '' check (length(contact_phone) <= 40),
   contact_address text not null default '' check (length(contact_address) <= 500),

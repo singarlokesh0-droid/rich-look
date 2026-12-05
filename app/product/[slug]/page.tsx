@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     if (error) console.error("Could not load product metadata.", error);
     else { name = data?.name; description = data?.description; }
   }
-  const title = name ? `${name} | RICH LOOK` : "Product | RICH LOOK";
-  const metaDescription = description ?? "Discover RICH LOOK essentials.";
+  const title = name ? `${name} | RICH LOOK MEN'S COLLECTION` : "Product | RICH LOOK MEN'S COLLECTION";
+  const metaDescription = description ?? "Discover RICH LOOK MEN'S COLLECTION essentials.";
   return { title, description: metaDescription, openGraph: { title, description: metaDescription, type: "website" } };
 }
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {

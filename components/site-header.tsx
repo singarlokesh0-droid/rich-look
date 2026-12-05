@@ -19,6 +19,8 @@ export function SiteHeader() {
   const [announcements, setAnnouncements] = useState<AnnouncementRecord[]>([]);
   const [storeSettings, setStoreSettings] = useState(defaultStoreSettings);
   const clothingCategories = shopCategories.filter(category => category.group === "Clothing");
+  const officialStoreName = "RICH LOOK MEN'S COLLECTION";
+  const headerStoreName = storeSettings.store_name === "RICH LOOK" ? officialStoreName : storeSettings.store_name || officialStoreName;
   const accessoryCategories = shopCategories.filter(category => category.group === "Accessories");
   const matches = useMemo(() => query.trim()
     ? inventory.filter(product => `${product.name} ${product.category} ${product.brand}`.toLowerCase().includes(query.toLowerCase())).slice(0, 4)
@@ -85,7 +87,7 @@ export function SiteHeader() {
             </div>
           </details>
         </nav>
-        <Link className="brand" href="/" aria-label={`${storeSettings.store_name} home`}>{storeSettings.store_logo_url ? <Image className="brand-logo-image" src={storeSettings.store_logo_url} alt={storeSettings.store_name} width={170} height={48} unoptimized /> : <span>{storeSettings.store_name}</span>}<small>MODERN WARDROBE</small></Link>
+        <Link className="brand" href="/" aria-label={`${headerStoreName} home`}>{storeSettings.store_logo_url ? <Image className="brand-logo-image" src={storeSettings.store_logo_url} alt={headerStoreName} width={170} height={48} unoptimized /> : <span>{headerStoreName}</span>}<small>MODERN WARDROBE</small></Link>
         <div className="header-actions">
           <div className="search-wrap">
             <label className={`header-search ${searchOpen ? "search-open" : ""}`} onClick={() => setSearchOpen(true)}><Search size={16} /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search" aria-label="Search products" /></label>

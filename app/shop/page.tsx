@@ -2,7 +2,7 @@ import { SiteFrame } from "@/components/site-frame";
 import { ProductBrowser } from "@/components/product-browser";
 import { CategoryDirectory } from "@/components/category-directory";
 
-export const metadata = { title: "Shop All | RICH LOOK", description: "Explore the complete RICH LOOK collection." };
+export const metadata = { title: "Shop All | RICH LOOK MEN'S COLLECTION", description: "Explore the complete RICH LOOK MEN'S COLLECTION collection." };
 
 export default function ShopPage() {
   return <SiteFrame><main className="page-shell"><div className="wrap">

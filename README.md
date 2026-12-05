@@ -1,4 +1,4 @@
-# RICH LOOK
+# RICH LOOK MEN'S COLLECTION
 
 Responsive fashion storefront and mobile-friendly store admin built with Next.js, TypeScript and Supabase.
 

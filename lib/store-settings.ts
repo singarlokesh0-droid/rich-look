@@ -11,7 +11,7 @@ export type StoreSettings = {
 
 export const defaultStoreSettings: StoreSettings = {
   id: true,
-  store_name: "RICH LOOK",
+  store_name: "RICH LOOK MEN'S COLLECTION",
   contact_email: "",
   contact_phone: "",
   contact_address: "",

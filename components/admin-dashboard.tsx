@@ -26,7 +26,7 @@ type InventoryAdjustment = { id: number; product_id: string | null; product_name
 type ProductImageDraft = { id: string; file: File; preview: string };
 type ProductQuickEdit = { price: string; stock: string };
 type SalesPeriod = "daily" | "weekly" | "monthly";
-const emptyProduct = { name: "", slug: "", category: "Shirts", brand: "RICH LOOK", price: "", originalPrice: "", description: "", sizes: "S, M, L, XL, XXL", colors: "Black, White", stock: "10", sku: "", is_new: false, is_best_seller: false, is_featured: false, active: true, images: "" };
+const emptyProduct = { name: "", slug: "", category: "Shirts", brand: "RICH LOOK MEN'S COLLECTION", price: "", originalPrice: "", description: "", sizes: "S, M, L, XL, XXL", colors: "Black, White", stock: "10", sku: "", is_new: false, is_best_seller: false, is_featured: false, active: true, images: "" };
 const allowedSizes = ["S", "M", "L", "XL", "XXL", "One size"];
 
 function splitList(value: string) {
@@ -854,7 +854,7 @@ export function AdminDashboard() {
   const discountPercentage = Number.isFinite(sellingPriceValue) && Number.isFinite(originalPriceValue) && originalPriceValue > 0 && sellingPriceValue > 0
     ? Math.max(0, Math.round((1 - sellingPriceValue / originalPriceValue) * 100))
     : 0;
-  return <div className="admin-shell"><aside className="admin-nav"><Link className="footer-brand" href="/">RICH LOOK</Link><p style={{ color: "#b8b7ae", fontSize: 10, letterSpacing: 1 }}>STORE ADMIN</p>{sections.map(item => <a key={item} href={`#${item.toLowerCase()}`} aria-current={tab === item ? "page" : undefined} onClick={() => setTab(item)} style={{ color: tab === item ? "#d6bd8b" : undefined }}>{item}</a>)}<a href="#signout" onClick={event => { event.preventDefault(); void signOut(); }}>Sign out</a><Link href="/">← View storefront</Link></aside>
+  return <div className="admin-shell"><aside className="admin-nav"><Link className="footer-brand" href="/">RICH LOOK MEN&apos;S COLLECTION</Link><p style={{ color: "#b8b7ae", fontSize: 10, letterSpacing: 1 }}>STORE ADMIN</p>{sections.map(item => <a key={item} href={`#${item.toLowerCase()}`} aria-current={tab === item ? "page" : undefined} onClick={() => setTab(item)} style={{ color: tab === item ? "#d6bd8b" : undefined }}>{item}</a>)}<a href="#signout" onClick={event => { event.preventDefault(); void signOut(); }}>Sign out</a><Link href="/">← View storefront</Link></aside>
     <main className="admin-main"><div className="admin-top"><div><div className="eyebrow">Store management</div><h1 className="page-title">{tab}</h1></div><Link className="button button-small" href="/">View store</Link></div>
       {message && <div className="notice">{message}</div>}{error && <div className="notice error">{error}</div>}
       {tab === "Overview" && <>

@@ -20,7 +20,7 @@ function getCategoryTitle(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   const title = getCategoryTitle(category);
-  return { title: `${title} | RICH LOOK`, description: `Shop ${title.toLowerCase()} at RICH LOOK.` };
+  return { title: `${title} | RICH LOOK MEN'S COLLECTION`, description: `Shop ${title.toLowerCase()} at RICH LOOK MEN'S COLLECTION.` };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
@@ -36,7 +36,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         <div className="crumb"><Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / {title}</div>
         <section className="collection-banner" style={{ backgroundImage: `linear-gradient(90deg, rgba(17, 18, 16, .78), rgba(17, 18, 16, .18)), url("${categoryImage}")` }}>
           <div className="collection-banner-copy">
-            <div className="eyebrow">RICH LOOK · The considered edit</div>
+            <div className="eyebrow">RICH LOOK MEN&apos;S COLLECTION · The considered edit</div>
             <h1>{title}</h1>
             <Link href="/shop" className="collection-banner-link">Explore every piece <ArrowRight size={15} /></Link>
           </div>
