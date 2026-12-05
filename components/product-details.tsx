@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Heart, ShoppingBag, X } from "lucide-react";
+import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { useStore } from "@/components/store-provider";
 import { formatPrice, products as seedProducts, type Product } from "@/lib/products";
@@ -32,7 +33,7 @@ export function ProductDetails({ slug }: { slug: string }) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [zoomed]);
   if (loading) return <p>Loading this piece…</p>;
-  if (!product) return <div className="empty-state"><h2>We couldn’t find that piece.</h2><a className="button" href="/shop">Continue shopping</a></div>;
+  if (!product) return <div className="empty-state"><h2>We couldn’t find that piece.</h2><Link className="button" href="/shop">Continue shopping</Link></div>;
   const selectedSize = size || product.sizes[0] || "One size";
   const selectedColor = color || product.colors[0] || "Default";
   const related = seedProducts.filter(item => item.id !== product.id && item.category === product.category).slice(0, 4);
